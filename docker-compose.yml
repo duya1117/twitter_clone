@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17
+    container_name: twitter_db
+    restart: always
+    environment:
+      POSTGRES_USER: twitter_clone_user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: twitter_clone
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:
